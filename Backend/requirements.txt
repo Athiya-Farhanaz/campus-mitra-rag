@@ -1,0 +1,22 @@
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+gunicorn>=22.0.0
+
+# Dense vector RAG (recommended; backend gracefully falls back to TF-IDF if omitted)
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+
+# Google Gemini LLM (optional; backend returns grounded RAG snippets without a key)
+google-genai>=1.0.0
+
+# PDF circular ingestion & optional offline OCR for scanned PDFs
+pymupdf>=1.24.0
+rapidocr-onnxruntime>=1.3.0
+onnxruntime>=1.16.0
+
+# Optional query analytics logging
+supabase>=2.0.0
