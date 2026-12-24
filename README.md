@@ -9,8 +9,8 @@ A production-ready, college-neutral Retrieval-Augmented Generation (RAG) & OCR c
 - **Multi-Source A-to-Z RAG Ingestion**
   - Full-site WordPress collector ([Backend/scraper_full.py](Backend/scraper_full.py)) — **all 395 published pages + 32 posts** (`1,023` chunks) plus a **complete directory of 3,563 official CMRTC PDF URLs** (`42` topic-grouped entries)
   - HTML crawler fallback ([Backend/scraper.py](Backend/scraper.py))
-  - PDF circular ingestor ([Backend/pdf_ingest.py](Backend/pdf_ingest.py)) using PyMuPDF — **2,476 full-text chunks** extracted from text-based CMRTC PDFs (2026–27 bus routes, R25/R22/R20 B.Tech/M.Tech/MBA regulations & syllabi, NAAC/NIRF data)
-  - Curated verified FAQs (`cmrtc_curated.json`) merged cleanly via [Backend/json/build_kb.py](Backend/json/build_kb.py) (**3,566 total entries**)
+  - PDF circular ingestor with **automatic offline RapidOCR** ([Backend/pdf_ingest.py](Backend/pdf_ingest.py)) — **3,440 full-text & OCR chunks** across **80+ official PDFs** (**54 previously unreadable scanned PDFs** OCR'd: Jan 2027 exam fee notices, 2026–27 exam timetables, 2020–26 placement reports, syllabus feedback reports, R25 Data Science II-year syllabus, 2025–27 bus routes, and R25/R22/R20/R19 regulations & syllabi)
+  - Curated verified FAQs (`cmrtc_curated.json`) merged cleanly via [Backend/json/build_kb.py](Backend/json/build_kb.py) (**4,530 total entries**)
 - **Hybrid Retrieval & Grounded LLM**
   - **FAISS + `sentence-transformers/all-MiniLM-L6-v2`** dense semantic search with automatic **TF-IDF + keyword boost** fallback
   - Optional **Google Gemini LLM** generation via `.env` (works cleanly out of the box even without an API key)
